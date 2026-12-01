@@ -1,8 +1,8 @@
 #!/bin/bash
 
 JEMALLOC_VERSION=5.3.0
-MARIADB_VERSION=11.8.4
-MARIADB_CRAFTER_VERSION=11.8.4
+MARIADB_VERSION=12.3.4
+MARIADB_CRAFTER_VERSION=12.3.4
 
 cecho () {
 	if [ "$2" == "info" ] ; then
@@ -75,7 +75,7 @@ function buildMariaDB() {
 	cd ~/dev/mariadb-build
 
 	# When building MariaDB 10.4.31 for Mac, we must patch/fix the code per https://jira.mariadb.org/browse/MDEV-27579
-	cp "$LAUNCH_DIR/mysql-11.8.4.cc" ~/dev/mariadb-source/client/mysql.cc
+	cp "$LAUNCH_DIR/mysql-12.3.4.cc" ~/dev/mariadb-source/client/mysql.cc
 
 	# Fix for https://jira.mariadb.org/browse/MDEV-33581
 	# cp "$LAUNCH_DIR/fil0fil-11.3.2.cc" ~/dev/mariadb-source/storage/innobase/fil/fil0fil.cc
