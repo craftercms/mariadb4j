@@ -2951,13 +2951,14 @@ C_MODE_END
   if not.
 */
 
-#if defined(USE_NEW_READLINE_INTERFACE) 
+#if defined(USE_NEW_READLINE_INTERFACE) && !defined(__APPLE_CC__)
 static int fake_magic_space(int, int);
 extern "C" char *no_completion(const char*,int)
-#elif defined(USE_LIBEDIT_INTERFACE)
+#elif defined(USE_LIBEDIT_INTERFACE) && !defined(__APPLE_CC__)
 static int fake_magic_space(const char *, int);
 extern "C" int no_completion(const char*,int)
 #else
+static int fake_magic_space(const char *, int);
 extern "C" char *no_completion()
 #endif
 {
@@ -3056,7 +3057,7 @@ static void initialize_readline ()
 #endif
 
   /* Tell the completer that we want a crack first. */
-#if defined(USE_NEW_READLINE_INTERFACE)
+#if defined(USE_NEW_READLINE_INTERFACE) && !defined(__APPLE_CC__)
   rl_attempted_completion_function= (rl_completion_func_t*)&new_mysql_completion;
   rl_completion_entry_function= (rl_compentry_func_t*)&no_completion;
 
@@ -3066,8 +3067,9 @@ static void initialize_readline ()
   rl_completion_entry_function= &no_completion;
   rl_add_defun("magic-space", (Function*)&fake_magic_space, -1);
 #else
+  /* macOS readline.h is libedit and has no rl_completion_func_t. */
   rl_attempted_completion_function= (CPPFunction*)&new_mysql_completion;
-  /*rl_completion_entry_function= &no_completion;*/
+  rl_add_defun("magic-space", (Function*)&fake_magic_space, -1);
 #endif
 }
 
