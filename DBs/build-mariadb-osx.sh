@@ -77,10 +77,6 @@ function buildMariaDB() {
 	# When building MariaDB 10.4.31 for Mac, we must patch/fix the code per https://jira.mariadb.org/browse/MDEV-27579
 	cp "$LAUNCH_DIR/mysql-12.3.4.cc" ~/dev/mariadb-source/client/mysql.cc
 
-	# Fix for https://jira.mariadb.org/browse/MDEV-33581
-	# cp "$LAUNCH_DIR/fil0fil-11.3.2.cc" ~/dev/mariadb-source/storage/innobase/fil/fil0fil.cc
-	# cp "$LAUNCH_DIR/xtrabackup-11.3.2.cc" ~/dev/mariadb-source/extra/mariabackup/xtrabackup.cc
-
     # Update DCMAKE_OSX_SYSROOT and DCMAKE_OSX_DEPLOYMENT_TARGET based on SDK on machine used for building
     # E.g. -DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -DCMAKE_OSX_DEPLOYMENT_TARGET=15.2
 	cmake ../mariadb-source -DBUILD_CONFIG=mysql_release -DCMAKE_INSTALL_PREFIX=~/dev/mariadb -DOPENSSL_INCLUDE_DIR=/Users/$USER/dev/openssl/include -DOPENSSL_LIBRARIES=/Users/$USER/dev/openssl/lib/libssl.a -DCRYPTO_LIBRARY=/Users/$USER/dev/openssl/lib/libcrypto.a -DOPENSSL_ROOT_DIR=/Users/$USER/dev/openssl -DWITH_SSL=/Users/$USER/dev/openssl -DCMAKE_C_FLAGS="-Wno-deprecated-declarations" -DCMAKE_OSX_SYSROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX15.2.sdk -DCMAKE_OSX_DEPLOYMENT_TARGET=15.2 -DWITHOUT_TOKUDB=1 -DWITH_SSL=yes -DDEFAULT_CHARSET=UTF8 -DDEFAULT_COLLATION=utf8_general_ci -DCOMPILATION_COMMENT=CrafterCMS -DWITH_PCRE=bundled -DWITH_READLINE=ON -DWITH_JEMALLOC=/usr/local/Cellar/jemalloc/$JEMALLOC_VERSION/include
