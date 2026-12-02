@@ -74,7 +74,7 @@ function buildMariaDB() {
 	mkdir -p ~/dev/mariadb-build
 	cd ~/dev/mariadb-build
 
-	# When building MariaDB 10.4.31 for Mac, we must patch/fix the code per https://jira.mariadb.org/browse/MDEV-27579
+	# When building MariaDB 12.3.4 for Mac, we must patch/fix the code per https://jira.mariadb.org/browse/MDEV-27579
 	cp "$LAUNCH_DIR/mysql-12.3.4.cc" ~/dev/mariadb-source/client/mysql.cc
 
     # Update DCMAKE_OSX_SYSROOT and DCMAKE_OSX_DEPLOYMENT_TARGET based on SDK on machine used for building
