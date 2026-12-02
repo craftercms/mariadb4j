@@ -127,12 +127,8 @@ function buildMariaDB() {
 	mkdir -p "$HOME/dev/mariadb-build"
 	cd "$HOME/dev/mariadb-build"
 
-	# When building MariaDB 10.4.31 for Mac, we must patch/fix the code per https://jira.mariadb.org/browse/MDEV-27579
+	# When building MariaDB 12.3.4 for Mac, we must patch/fix the code per https://jira.mariadb.org/browse/MDEV-27579
 	cp "$SCRIPT_DIR/mysql-${MARIADB_VERSION}.cc" "$HOME/dev/mariadb-source/client/mysql.cc"
-
-	# Fix for https://jira.mariadb.org/browse/MDEV-33581
-	# cp "$SCRIPT_DIR/fil0fil-11.3.2.cc" "$HOME/dev/mariadb-source/storage/innobase/fil/fil0fil.cc"
-	# cp "$SCRIPT_DIR/xtrabackup-11.3.2.cc" "$HOME/dev/mariadb-source/extra/mariabackup/xtrabackup.cc"
 
 	# mysql_release asks for static jemalloc. MariaDB 12 only honors
 	# yes/no/static/auto for WITH_JEMALLOC, and Apple's linker does not
