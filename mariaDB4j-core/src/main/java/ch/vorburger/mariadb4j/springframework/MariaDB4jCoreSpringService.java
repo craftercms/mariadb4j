@@ -67,7 +67,7 @@ public class MariaDB4jCoreSpringService extends MariaDB4jService implements Life
 
     protected ManagedProcessException lastException;
 
-    @Value("${$DBVersion:mariadb-11.8.5}")
+    @Value("${$DBVersion:mariadb-12.3.4}")
     public void setDBVersion(String version) {
         getConfiguration().setDatabaseVersion(version);
     }
